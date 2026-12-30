@@ -1,0 +1,22 @@
+# Build artifacts (download from Releases instead)
+*.exe
+*.spec
+build/
+dist/
+_b*/
+_build*/
+
+# Local backups contain personal save data
+backups/
+*.sav
+*.sav.bak
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# OS
+Thumbs.db
+.DS_Store
