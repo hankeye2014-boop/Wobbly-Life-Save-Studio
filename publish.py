@@ -47,12 +47,17 @@ def api(token, method, path, payload=None, host="https://api.github.com", raw=No
 
 
 def git(*args):
-    cmd = ["git", "-C", BASE, "-c", "user.name=hankeye", "-c", "user.email=hankeye@users.noreply.github.com"] + list(args)
+    cmd = ["git", "-C", BASE, "-c", "user.name=hankeye", "-c", "user.email=hankeye@users.noreply.github.com",
+           "-c", "http.schannelCheckRevoke=false"] + list(args)
     return subprocess.run(cmd, capture_output=True, text=True)
 
 
 def main():
     token = sys.argv[1] if len(sys.argv) > 1 else os.environ.get("GITHUB_TOKEN", "")
+    if not token and sys.stdin.isatty():
+        import getpass
+        print("Create a token with the 'repo' scope at https://github.com/settings/tokens")
+        token = getpass.getpass("GitHub token (input hidden): ").strip()
     if not token:
         print("ERROR: pass a GitHub token: python publish.py <GITHUB_TOKEN>")
         return 1
