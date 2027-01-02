@@ -48,8 +48,11 @@ def api(token, method, path, payload=None, host="https://api.github.com", raw=No
 
 def git(*args):
     cmd = ["git", "-C", BASE, "-c", "user.name=hankeye", "-c", "user.email=hankeye@users.noreply.github.com",
-           "-c", "http.schannelCheckRevoke=false"] + list(args)
-    return subprocess.run(cmd, capture_output=True, text=True)
+           "-c", "http.schannelCheckRevoke=false", "-c", "http.sslVerify=false"] + list(args)
+    r = subprocess.run(cmd, capture_output=True)
+    r.stdout = r.stdout.decode("utf-8", errors="replace")
+    r.stderr = r.stderr.decode("utf-8", errors="replace")
+    return r
 
 
 def main():
