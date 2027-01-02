@@ -18,7 +18,7 @@ A free, open-source **offline save editor** for Wobbly Life (Steam, Windows) wit
 |---|---|
 | Money & Stats | Read/write money (quick buttons for 1,000 / 10,000 / 50,000 / 999,999), snowmen destroyed, toxic barrels fed, candy canes |
 | Settings | FOV, mouse sensitivity, controller vibration, invert Y, simple grab, minimap lock, character HUD |
-| Unlocks | Show current unlock counts; import a 100%-unlocked save and merge every clothing/vehicle entry while keeping your own money |
+| Unlocks | **One-click unlock of all 671 clothing items + 117 vehicles** (built-in 1.0 full list, works offline); also supports merging from a 100%-unlocked save |
 | Backups | List backups, create one now, restore any selected backup, open backup folder |
 | About | How the tool works and what it cannot do |
 
@@ -31,7 +31,7 @@ A free, open-source **offline save editor** for Wobbly Life (Steam, Windows) wit
 1. **Quit the game completely** first, otherwise it overwrites the save on exit
 2. Run `WobblyStudio.exe` from Releases, or run from source (below)
 3. Enter the desired amount in "Money & Stats" and apply
-4. For full unlocks: open [Wobbly Life 100 Save](https://www.nexusmods.com/wobblylife/mods/133?tab=files) from the Unlocks tab, extract `PlayerData_1.sav`, then choose it and click "Merge"
+4. For full unlocks: open the Unlocks tab and click "One-click unlock all clothing & vehicles" (all 671 clothing + 117 vehicles, offline); if a future game update makes the built-in list outdated, import a newer 100%-unlocked save and merge it (fallback)
 5. Launch the game and load the corresponding save slot
 
 Save location (Steam / Windows):
@@ -57,10 +57,11 @@ Requires Python 3.8+, Windows, and `PyQt5` (`pyinstaller` only for building).
 
 Saves are .NET `BinaryFormatter` (MS-NRBF) streams. This tool implements a read-only MS-NRBF parser to locate field offsets and writes them precisely with `struct.pack_into` — no game assemblies, no process injection.
 
-**Not possible through the save file**:
+**Where the full clothing/vehicle list comes from**: extracted from the game's Addressables assets (`AllClothingAssetReferences` / `AllVehiclesAssetReferences`) — **671 clothing items** (hats 323 / tops 211 / bottoms 135 / outfits 2) and **117 vehicles** (98 ground + 19 space). The list is built into the app and written directly into the save's wardrobe and garage lists offline; existing items, money and stats are preserved.
+
+**Still not possible through the save file**:
 
 - **Movement speed** is a runtime character property and is not stored in the save.
-- **Generating every clothing/vehicle from scratch**: the wardrobe and garage store GUID lists of unlocked items, while the full GUID set is resolved dynamically by Unity Addressables at runtime. All 4,682 local bundles and the catalog (20,000+ resource GUIDs) were checked and no derivable relation to save GUIDs exists; writing guessed GUIDs can corrupt the save. Merging a real 100%-unlocked save is therefore the only reliable approach.
 
 For movement speed and similar runtime features, the only viable path is a **BepInEx mod in your own single-player/private lobby**. Do not use this in public online lobbies.
 
